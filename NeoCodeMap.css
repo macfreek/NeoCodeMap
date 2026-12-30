@@ -4,6 +4,7 @@ a {
 
 .item {
 	padding-bottom: 4px;
+	white-space: nowrap;
 }
 
 .kind {
