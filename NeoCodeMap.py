@@ -389,7 +389,7 @@ class CodeMapManager:
             if indent == 0:
                 return ""
 
-            return f"margin-left: {0.5 + indent * 1.6}rem;"
+            return f"margin-left: {0.4 + indent * 1.4:.1f}em;"
 
         symbol_regions = view.symbol_regions()
         for i, symbol in enumerate(symbol_regions):
