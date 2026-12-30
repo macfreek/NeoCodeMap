@@ -85,3 +85,4 @@ You can configure the plugin to use:
 | neocodemap_width      | Set the default width of the codemap column<br>The value is a percentage of the layout<br>It should be compride between 0 and 1 where 1 is 100% | 0.20    |
 | neocodemap_position   | Position of the codemap<br>   - auto: opposite position of the sidebar<br>   - left: on left<br>   - right: on right                            | auto    |
 | neocodemap_max_indent | Choose the maximum indentation level to display<br>Using a negative value disables the limit                                                    | -1      |
+| neocodemap_font_size  | Font size of the codemap in pixels<br>Using 0 or a negative value keeps the default size                                                        | 0       |

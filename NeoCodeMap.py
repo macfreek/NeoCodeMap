@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 from __future__ import annotations
 from typing import Union, List, Optional, Dict, Literal
 from . import indenter
@@ -118,6 +119,20 @@ class CodeMapManager:
             return "left"
 
         return "right"
+
+    @property
+    def font_size_css(self) -> str:
+        """Get the css rule for the font size from settings.
+        Empty if the size is invalid or not positive, to keep the default size"""
+        try:
+            font_size = float(settings.get("neocodemap_font_size", 0))
+        except (TypeError, ValueError):
+            return ""
+
+        if font_size <= 0:
+            return ""
+
+        return f"body {{ font-size: {font_size}px; }}"
 
     def clear(self):
         """Delete all html sheets on all windows"""
@@ -358,7 +373,7 @@ class CodeMapManager:
         if not view:
             return ""
 
-        html = f"<body><style>{css}</style>"
+        html = f"<body><style>{css}{self.font_size_css}</style>"
         selected_lines = [view.rowcol(region.a)[0] for region in view.sel()]
 
         def indent_css(symbol: sublime.SymbolRegion) -> str:

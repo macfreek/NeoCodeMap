@@ -13,4 +13,8 @@
 	// Choose the maximum indentation level to display
 	// Using a negative value disables the limit
 	"neocodemap_max_indent": -1,
+
+	// Font size of the codemap in pixels
+	// Using 0 or a negative value keeps the default size
+	"neocodemap_font_size": 0,
 }
